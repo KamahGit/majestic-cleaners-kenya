@@ -1,10 +1,12 @@
 # Ignore high-res master JPGs and root source WebPs (served copies live in images/)
-*.jpg
-*.JPG
-*.jpeg
-*.JPEG
+/*.jpg
+/*.JPG
+/*.jpeg
+/*.JPEG
 /cleaning *.webp
 /janet dp.webp
+/og-banner.webp
+!images/og-banner.jpg
 
 # OS / editor noise
 .DS_Store
