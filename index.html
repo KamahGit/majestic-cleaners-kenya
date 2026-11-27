@@ -629,19 +629,256 @@
       color: var(--muted);
     }
 
-    /* Areas & Contact Split */
-    .areas-contact {
+    /* Areas & Map Row + Customer Care & Dispatch Row */
+    .areas-map-grid,
+    .dispatch-split {
       display: grid;
       grid-template-columns: 1fr;
       gap: 24px;
-      align-items: start;
+      align-items: stretch;
     }
-    .areas-box, .contact-box {
+    .dispatch-split {
+      margin-top: 28px;
+    }
+    .areas-box, .map-card, .contact-box {
       background: #ffffff;
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: 20px;
       padding: 24px;
       box-shadow: var(--shadow-sm);
+    }
+    .map-card {
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .map-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      background: #ffffff;
+    }
+    .map-card-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .map-pin-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--navy-soft);
+      color: var(--navy);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .map-card-title strong {
+      display: block;
+      font-size: 0.96rem;
+      color: var(--navy-dark);
+    }
+    .map-card-title span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .map-open-link {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--sky);
+      white-space: nowrap;
+    }
+    .map-open-link:hover {
+      text-decoration: underline;
+    }
+    .map-frame-wrap {
+      flex: 1;
+      min-height: 290px;
+      background: #e2e8f0;
+    }
+    .map-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 290px;
+      border: 0;
+      display: block;
+    }
+
+    /* Customer Care Left Photo Card */
+    .care-card {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      min-height: 460px;
+      background: var(--navy-dark);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .care-card-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+    }
+    .care-card-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(9, 27, 51, 0.72) 0%,
+        rgba(9, 27, 51, 0.12) 38%,
+        rgba(9, 27, 51, 0.25) 60%,
+        rgba(9, 27, 51, 0.90) 88%,
+        rgba(9, 27, 51, 0.96) 100%
+      );
+    }
+    .care-card-top,
+    .care-card-bottom {
+      position: relative;
+      z-index: 2;
+      color: #ffffff;
+    }
+    .care-card-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 20px 22px;
+    }
+    .care-card-top strong {
+      display: block;
+      font-size: 0.98rem;
+      line-height: 1.2;
+    }
+    .care-card-top span {
+      display: block;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+    .care-headline {
+      padding: 0 22px 18px;
+    }
+    .care-headline p {
+      margin: 0;
+      font-size: clamp(1.75rem, 3vw, 2.2rem);
+      font-weight: 800;
+      font-style: italic;
+      line-height: 1.1;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+    }
+    .care-accent-bar {
+      width: 112px;
+      height: 4px;
+      border-radius: 999px;
+      background: #fbbf24;
+      margin-top: 10px;
+    }
+    .care-trust-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 14px 16px;
+      background: rgba(9, 27, 51, 0.92);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .care-trust-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+    .care-trust-item svg {
+      color: #7dd3fc;
+    }
+
+    /* Dispatch Form Right Card */
+    .dispatch-card {
+      background: #fffdf9;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: var(--shadow-md);
+    }
+    .dispatch-accent {
+      width: 44px;
+      height: 4px;
+      border-radius: 999px;
+      background: #d97706;
+      margin-bottom: 12px;
+    }
+    .dispatch-card h2 {
+      margin: 0 0 6px;
+      font-size: clamp(1.3rem, 2.4vw, 1.65rem);
+      line-height: 1.25;
+      color: var(--navy-dark);
+    }
+    .dispatch-card > p {
+      margin: 0 0 18px;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+    .dispatch-form {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .dispatch-field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+    .dispatch-field input,
+    .dispatch-field select,
+    .dispatch-field textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.94rem;
+      font-family: inherit;
+    }
+    .dispatch-field textarea {
+      resize: vertical;
+      min-height: 82px;
+    }
+    .dispatch-field input:focus,
+    .dispatch-field select:focus,
+    .dispatch-field textarea:focus {
+      outline: 2px solid var(--sky);
+      border-color: transparent;
+    }
+    .dispatch-meta {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .dispatch-meta a {
+      font-weight: 700;
+      color: var(--navy-dark);
+    }
+    .dispatch-meta a:hover {
+      text-decoration: underline;
     }
     .area-pills {
       display: flex;
@@ -831,8 +1068,12 @@
     @media (min-width: 640px) {
       .services-grid,
       .gallery-grid,
-      .why-grid {
+      .why-grid,
+      .dispatch-form {
         grid-template-columns: repeat(2, 1fr);
+      }
+      .dispatch-span-2 {
+        grid-column: span 2;
       }
       .quote-form {
         grid-template-columns: repeat(2, 1fr);
@@ -863,8 +1104,11 @@
         grid-template-columns: 1.15fr 0.85fr;
         gap: 36px;
       }
-      .areas-contact {
-        grid-template-columns: 1.1fr 0.9fr;
+      .areas-map-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+      }
+      .dispatch-split {
+        grid-template-columns: 0.88fr 1.12fr;
       }
       .footer-inner {
         flex-direction: row;
@@ -956,7 +1200,7 @@
         <div>
           <div class="pill-badge">
             <span class="pill-dot" aria-hidden="true"></span>
-            Kajiado, Nairobi &amp; Environs
+            Kajiado &amp; Environs
           </div>
           <h1>Spotless Homes, Offices &amp; Compounds—Cleaned Right the First Time.</h1>
           <p class="hero-lead">
@@ -1240,86 +1484,189 @@
       </div>
     </section>
 
-    <!-- Areas & Direct Contact -->
+    <!-- Areas & Map + Customer Care & Booking Dispatch -->
     <section id="areas" style="padding-top: 12px;">
-      <div class="container areas-contact">
-        <div class="areas-box">
-          <span class="section-eyebrow">Coverage Map</span>
-          <h2 style="margin: 0 0 8px; color: var(--navy-dark);">Areas We Serve</h2>
-          <p style="margin: 0; color: var(--muted); font-size: 0.95rem;">
-            Our crews focus on Kajiado alongside key Nairobi corridors including Ngong Road and Nairobi CBD. Tap an area below—or choose <strong>+ Other Location</strong>—to pre-fill a quote request:
-          </p>
-          <div class="area-pills" aria-label="Service areas">
-            <button type="button" class="area-pill" data-area="Ngong Town">Ngong Town</button>
-            <button type="button" class="area-pill" data-area="Kibiko">Kibiko</button>
-            <button type="button" class="area-pill" data-area="Matasia">Matasia</button>
-            <button type="button" class="area-pill" data-area="Oloolua">Oloolua</button>
-            <button type="button" class="area-pill" data-area="Kiserian">Kiserian</button>
-            <button type="button" class="area-pill" data-area="Ongata Rongai">Ongata Rongai</button>
-            <button type="button" class="area-pill" data-area="Kitengela">Kitengela</button>
-            <button type="button" class="area-pill" data-area="Kajiado Town">Kajiado Town</button>
-            <button type="button" class="area-pill" data-area="Karen">Karen</button>
-            <button type="button" class="area-pill" data-area="Ngong Road &amp; Kilimani">Ngong Road &amp; Kilimani</button>
-            <button type="button" class="area-pill" data-area="Langata">Langata</button>
-            <button type="button" class="area-pill" data-area="South C">South C</button>
-            <button type="button" class="area-pill" data-area="Nairobi CBD">Nairobi CBD</button>
-            <button type="button" class="area-pill" data-area="Other">+ Other Location</button>
+      <div class="container">
+        <!-- Row 1: Coverage Map + Map Pin Card -->
+        <div class="areas-map-grid">
+          <div class="areas-box">
+            <span class="section-eyebrow">Coverage Map</span>
+            <h2 style="margin: 0 0 8px; color: var(--navy-dark);">Areas We Serve</h2>
+            <p style="margin: 0; color: var(--muted); font-size: 0.95rem;">
+              Our crews focus on Kajiado alongside key Nairobi corridors. Tap an area below to pre-fill a quote request:
+            </p>
+            <div class="area-pills" aria-label="Service areas">
+              <button type="button" class="area-pill" data-area="Ngong Town">Ngong Town</button>
+              <button type="button" class="area-pill" data-area="Kibiko">Kibiko</button>
+              <button type="button" class="area-pill" data-area="Matasia">Matasia</button>
+              <button type="button" class="area-pill" data-area="Oloolua">Oloolua</button>
+              <button type="button" class="area-pill" data-area="Kiserian">Kiserian</button>
+              <button type="button" class="area-pill" data-area="Ongata Rongai">Ongata Rongai</button>
+              <button type="button" class="area-pill" data-area="Kitengela">Kitengela</button>
+              <button type="button" class="area-pill" data-area="Kajiado Town">Kajiado Town</button>
+              <button type="button" class="area-pill" data-area="Karen">Karen</button>
+              <button type="button" class="area-pill" data-area="Ngong Road &amp; Kilimani">Ngong Road &amp; Kilimani</button>
+              <button type="button" class="area-pill" data-area="Langata">Langata</button>
+              <button type="button" class="area-pill" data-area="South C">South C</button>
+              <button type="button" class="area-pill" data-area="Nairobi CBD">Nairobi CBD</button>
+              <button type="button" class="area-pill" data-area="Other">+ Other Location</button>
+            </div>
+            <p style="margin: 0; font-size: 0.88rem; color: var(--muted);">
+              Location not listed? Tap <strong>+ Other Location</strong> above to type your town or estate—we also take scheduled bookings in surrounding parts of Nairobi and Kajiado.
+            </p>
           </div>
-          <p style="margin: 0; font-size: 0.88rem; color: var(--muted);">
-            Location not listed? Tap <strong>+ Other Location</strong> above to type your town or estate—we also take scheduled bookings in surrounding parts of Nairobi and Kajiado.
-          </p>
+
+          <div class="map-card">
+            <div class="map-card-head">
+              <div class="map-card-title">
+                <span class="map-pin-badge" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </span>
+                <div>
+                  <strong>Ngong, Kajiado Hub</strong>
+                  <span>Dispatching across Kajiado &amp; key Nairobi routes</span>
+                </div>
+              </div>
+              <a class="map-open-link" href="https://maps.google.com/?q=Ngong,+Kajiado,+Kenya" target="_blank" rel="noopener">
+                Open Map →
+              </a>
+            </div>
+            <div class="map-frame-wrap">
+              <iframe
+                title="Majestic Cleaners Kenya Location Pin - Ngong, Kajiado"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://maps.google.com/maps?q=Ngong,+Kajiado,+Kenya&t=&z=12&ie=UTF8&iwloc=&output=embed"
+              ></iframe>
+            </div>
+          </div>
         </div>
 
-        <div class="contact-box" id="contact">
-          <span class="section-eyebrow">Booking &amp; Dispatch</span>
-          <h2 style="margin: 0 0 12px; color: var(--navy-dark);">Book Our Team</h2>
-          <div class="dispatch-profile">
+        <!-- Row 2: Customer Care Photo Card + Booking & Dispatch Card -->
+        <div class="dispatch-split" id="contact">
+          <div class="care-card">
             <img
+              class="care-card-bg"
               src="images/janet-headshot.webp"
-              alt="Operations coordinator at Majestic Cleaners Kenya in navy uniform"
-              width="54"
-              height="54"
+              alt="Majestic Cleaners Kenya customer care coordinator in navy uniform"
+              width="1024"
+              height="1024"
               loading="lazy"
               decoding="async"
             >
-            <div>
-              <strong>Customer Care &amp; Team Dispatch</strong>
-              <span>Fast quotes, crew scheduling &amp; site inspections</span>
+            <div class="care-card-scrim" aria-hidden="true"></div>
+
+            <div class="care-card-top">
+              <svg width="34" height="34" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="40" height="40" rx="10" fill="#0f294a" stroke="rgba(255,255,255,0.28)"/>
+                <path d="M9 27V14L20 23L31 14V27" stroke="#FFFFFF" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M8 31.5C14.5 29.3 25.5 29.3 32 31.5" stroke="#38BDF8" stroke-width="2.3" stroke-linecap="round"/>
+                <path d="M31 6.5L32.1 9.2L34.8 10.3L32.1 11.4L31 14.1L29.9 11.4L27.2 10.3L29.9 9.2L31 6.5Z" fill="#FBBF24"/>
+              </svg>
+              <div>
+                <strong>Majestic Cleaners Kenya</strong>
+                <span>Spotless Spaces, Majestic Standards</span>
+              </div>
+            </div>
+
+            <div class="care-card-bottom">
+              <div class="care-headline">
+                <p>We're here<br>to help!</p>
+                <div class="care-accent-bar" aria-hidden="true"></div>
+              </div>
+              <div class="care-trust-strip">
+                <div class="care-trust-item">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <path d="m9 12 2 2 4-4"></path>
+                  </svg>
+                  <span>Trusted Service</span>
+                </div>
+                <div class="care-trust-item">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  </svg>
+                  <span>Friendly Team</span>
+                </div>
+                <div class="care-trust-item">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                  <span>Fast Response</span>
+                </div>
+              </div>
             </div>
           </div>
-          <ul class="contact-list">
-            <li class="contact-item">
-              <span class="contact-badge" aria-hidden="true">📞</span>
-              <div>
-                <strong>Phone &amp; WhatsApp</strong>
-                <a href="tel:+254718172103">+254 718 172 103</a>
+
+          <div class="dispatch-card">
+            <div class="dispatch-accent" aria-hidden="true"></div>
+            <span class="section-eyebrow">Booking &amp; Dispatch</span>
+            <h2>Need an office site assessment, home clean, or quote?</h2>
+            <p>Share your details below and our dispatch team will respond promptly on WhatsApp.</p>
+
+            <form class="dispatch-form" id="dispatchForm">
+              <div class="dispatch-field dispatch-span-2">
+                <label for="dispatchName">Full Name</label>
+                <input id="dispatchName" type="text" placeholder="Your name or company">
               </div>
-            </li>
-            <li class="contact-item">
-              <span class="contact-badge" aria-hidden="true">✉️</span>
-              <div>
-                <strong>Email</strong>
-                <a href="mailto:majestic.cleaners.kenya@gmail.com">majestic.cleaners.kenya@gmail.com</a>
+
+              <div class="dispatch-field">
+                <label for="dispatchPhone">Phone Number</label>
+                <input id="dispatchPhone" type="tel" placeholder="e.g. 0712 345 678">
               </div>
-            </li>
-            <li class="contact-item">
-              <span class="contact-badge" aria-hidden="true">🕒</span>
-              <div>
-                <strong>Business Hours</strong>
-                <span>Monday – Saturday: 7:00 AM – 7:00 PM</span>
+
+              <div class="dispatch-field">
+                <label for="dispatchProperty">Property Type</label>
+                <select id="dispatchProperty">
+                  <option value="Residential Home / Apartment">Residential Home / Apartment</option>
+                  <option value="Office / Business Premises">Office / Business Premises</option>
+                  <option value="Post-Construction Site">Post-Construction Site</option>
+                  <option value="Compound / Exterior">Compound / Exterior</option>
+                </select>
               </div>
-            </li>
-            <li class="contact-item">
-              <span class="contact-badge" aria-hidden="true">📍</span>
-              <div>
-                <strong>Primary Base</strong>
-                <span>Ngong, Kajiado, Kenya</span>
+
+              <div class="dispatch-field">
+                <label for="dispatchService">Service Required</label>
+                <select id="dispatchService">
+                  <option value="Residential Deep Home Cleaning">Residential Deep Home Cleaning</option>
+                  <option value="Office &amp; Commercial Cleaning">Office &amp; Commercial Cleaning</option>
+                  <option value="Deep Carpet &amp; Sofa Extraction">Deep Carpet &amp; Sofa Extraction</option>
+                  <option value="Post-Construction Cleanup">Post-Construction Cleanup</option>
+                  <option value="Compound, Terrazzo &amp; Pressure Washing">Compound, Terrazzo &amp; Pressure Washing</option>
+                  <option value="Laundry, Folding &amp; Ironing">Laundry, Folding &amp; Ironing</option>
+                </select>
               </div>
-            </li>
-          </ul>
-          <a class="btn btn-whatsapp" style="width: 100%;" href="https://wa.me/254718172103?text=Hi%20Majestic%20Cleaners%20Kenya%2C%20I%27d%20like%20to%20inquire%20about%20booking%20a%20cleaning%20crew." target="_blank" rel="noopener">
-            Message Dispatch on WhatsApp
-          </a>
+
+              <div class="dispatch-field">
+                <label for="dispatchDate">Preferred Date</label>
+                <input id="dispatchDate" type="date">
+              </div>
+
+              <div class="dispatch-field dispatch-span-2">
+                <label for="dispatchNotes">Location &amp; Notes</label>
+                <textarea id="dispatchNotes" placeholder="Tell us your estate/town and what needs cleaning..."></textarea>
+              </div>
+
+              <div class="dispatch-span-2">
+                <button type="submit" class="btn btn-whatsapp" style="width: 100%;">
+                  Request Booking via WhatsApp →
+                </button>
+              </div>
+            </form>
+
+            <div class="dispatch-meta">
+              <span>📞 <a href="tel:+254718172103">+254 718 172 103</a></span>
+              <span>✉️ <a href="mailto:majestic.cleaners.kenya@gmail.com">majestic.cleaners.kenya@gmail.com</a></span>
+              <span>🕒 Mon–Sat: 7:00 AM – 7:00 PM</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1452,6 +1799,29 @@
           }
         });
       });
+
+      // Booking & Dispatch form handler
+      var dispatchForm = document.getElementById("dispatchForm");
+      if (dispatchForm) {
+        dispatchForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var name = document.getElementById("dispatchName").value.trim();
+          var phone = document.getElementById("dispatchPhone").value.trim();
+          var prop = document.getElementById("dispatchProperty").value;
+          var svc = document.getElementById("dispatchService").value;
+          var dt = document.getElementById("dispatchDate").value;
+          var notes = document.getElementById("dispatchNotes").value.trim();
+          var lines = ["Hi Majestic Cleaners Kenya, I'd like to request a booking / site assessment."];
+          if (name) lines.push("Name: " + name);
+          if (phone) lines.push("Phone: " + phone);
+          lines.push("Property Type: " + prop);
+          lines.push("Service: " + svc);
+          if (dt) lines.push("Preferred Date: " + dt);
+          if (notes) lines.push("Location & Notes: " + notes);
+          var url = "https://wa.me/254718172103?text=" + encodeURIComponent(lines.join("\n"));
+          window.open(url, "_blank", "noopener");
+        });
+      }
 
       // Lightweight gallery lightbox
       var lightbox = document.getElementById("lightbox");
