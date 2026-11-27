@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Update Sitemap URL once deployed if using a custom domain or different subdomain
+Sitemap: https://kamahgit.github.io/majestic-cleaners-kenya/sitemap.xml
