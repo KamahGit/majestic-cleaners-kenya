@@ -416,58 +416,6 @@
       white-space: nowrap;
     }
 
-    /* Quick Quote Builder */
-    .quote-band {
-      margin-top: -20px;
-      position: relative;
-      z-index: 10;
-    }
-    .quote-card {
-      background: var(--navy);
-      color: #ffffff;
-      border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: var(--shadow-md);
-    }
-    .quote-card h2 {
-      margin: 0 0 6px;
-      font-size: 1.25rem;
-      color: #ffffff;
-    }
-    .quote-card p {
-      margin: 0 0 16px;
-      color: #cbd5e1;
-      font-size: 0.92rem;
-    }
-    .quote-form {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-    .field[hidden] {
-      display: none;
-    }
-    .field label {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: #bae6fd;
-      margin-bottom: 5px;
-    }
-    .field select,
-    .field input {
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: #ffffff;
-      color: var(--text);
-      font-size: 0.96rem;
-      font-family: inherit;
-    }
-
     /* Sections */
     section {
       padding: 56px 0;
@@ -834,6 +782,9 @@
       grid-template-columns: 1fr;
       gap: 12px;
     }
+    .dispatch-field[hidden] {
+      display: none;
+    }
     .dispatch-field label {
       display: block;
       font-size: 0.78rem;
@@ -1075,13 +1026,6 @@
       .dispatch-span-2 {
         grid-column: span 2;
       }
-      .quote-form {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .other-area-field,
-      .quote-submit-wrap {
-        grid-column: span 2;
-      }
     }
 
     @media (min-width: 768px) {
@@ -1122,21 +1066,6 @@
       }
       .why-grid {
         grid-template-columns: repeat(4, 1fr);
-      }
-      .quote-form {
-        grid-template-columns: 1.2fr 1fr 1.2fr auto;
-        align-items: end;
-      }
-      .quote-details-field {
-        order: 3;
-      }
-      .quote-submit-wrap {
-        grid-column: auto;
-        order: 4;
-      }
-      .other-area-field {
-        order: 5;
-        grid-column: 1 / 4;
       }
     }
   </style>
@@ -1246,63 +1175,6 @@
         </div>
       </div>
     </section>
-
-    <!-- Fast WhatsApp Quote Builder -->
-    <div class="container quote-band" id="quote">
-      <div class="quote-card">
-        <h2>Get a Free Cleaning Estimate in Minutes</h2>
-        <p>Select what you need cleaned and your location—tap below to send the details directly to our dispatch team on WhatsApp.</p>
-        <form class="quote-form" id="quoteForm">
-          <div class="field">
-            <label for="serviceSelect">Service Needed</label>
-            <select id="serviceSelect" name="service">
-              <option value="Residential Deep Home Cleaning">Residential Deep Home Cleaning</option>
-              <option value="Office & Commercial Cleaning">Office &amp; Commercial Cleaning</option>
-              <option value="Deep Carpet & Sofa Extraction">Deep Carpet &amp; Sofa Extraction</option>
-              <option value="Post-Construction Cleanup">Post-Construction Cleanup</option>
-              <option value="Compound, Terrazzo & Pressure Washing">Compound, Terrazzo &amp; Pressure Washing</option>
-              <option value="Laundry, Folding & Ironing">Laundry, Folding &amp; Ironing</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="areaSelect">Location</label>
-            <select id="areaSelect" name="area">
-              <optgroup label="Kajiado">
-                <option value="Ngong Town">Ngong Town</option>
-                <option value="Kibiko">Kibiko</option>
-                <option value="Matasia">Matasia</option>
-                <option value="Oloolua">Oloolua</option>
-                <option value="Kiserian">Kiserian</option>
-                <option value="Ongata Rongai">Ongata Rongai</option>
-                <option value="Kitengela">Kitengela</option>
-                <option value="Kajiado Town">Kajiado Town</option>
-              </optgroup>
-              <optgroup label="Nairobi (Selected Areas)">
-                <option value="Karen">Karen</option>
-                <option value="Ngong Road &amp; Kilimani">Ngong Road &amp; Kilimani</option>
-                <option value="Langata">Langata</option>
-                <option value="South C">South C</option>
-                <option value="Nairobi CBD">Nairobi CBD</option>
-              </optgroup>
-              <option value="Other">Other location (specify)...</option>
-            </select>
-          </div>
-          <div class="field other-area-field" id="otherAreaWrap" hidden>
-            <label for="otherAreaInput">Enter Your Town or Estate</label>
-            <input id="otherAreaInput" type="text" placeholder="e.g. Isinya, Rimpa, Westlands, Upper Hill...">
-          </div>
-          <div class="field quote-details-field">
-            <label for="detailsInput">Property Size / Notes (Optional)</label>
-            <input id="detailsInput" type="text" placeholder="e.g. 3-bedroom house, compound, 2 carpets">
-          </div>
-          <div class="quote-submit-wrap">
-            <button type="submit" class="btn btn-whatsapp" style="width: 100%;">
-              Send Quote on WhatsApp
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
 
     <!-- Services -->
     <section id="services">
@@ -1650,8 +1522,37 @@
               </div>
 
               <div class="dispatch-field dispatch-span-2">
-                <label for="dispatchNotes">Location &amp; Notes</label>
-                <textarea id="dispatchNotes" placeholder="Tell us your estate/town and what needs cleaning..."></textarea>
+                <label for="dispatchArea">Location</label>
+                <select id="dispatchArea">
+                  <optgroup label="Kajiado">
+                    <option value="Ngong Town">Ngong Town</option>
+                    <option value="Kibiko">Kibiko</option>
+                    <option value="Matasia">Matasia</option>
+                    <option value="Oloolua">Oloolua</option>
+                    <option value="Kiserian">Kiserian</option>
+                    <option value="Ongata Rongai">Ongata Rongai</option>
+                    <option value="Kitengela">Kitengela</option>
+                    <option value="Kajiado Town">Kajiado Town</option>
+                  </optgroup>
+                  <optgroup label="Nairobi (Selected Areas)">
+                    <option value="Karen">Karen</option>
+                    <option value="Ngong Road &amp; Kilimani">Ngong Road &amp; Kilimani</option>
+                    <option value="Langata">Langata</option>
+                    <option value="South C">South C</option>
+                    <option value="Nairobi CBD">Nairobi CBD</option>
+                  </optgroup>
+                  <option value="Other">Other location (specify)...</option>
+                </select>
+              </div>
+
+              <div class="dispatch-field dispatch-span-2" id="dispatchOtherAreaWrap" hidden>
+                <label for="dispatchOtherAreaInput">Enter Your Town or Estate</label>
+                <input id="dispatchOtherAreaInput" type="text" placeholder="e.g. Isinya, Rimpa, Westlands, Upper Hill...">
+              </div>
+
+              <div class="dispatch-field dispatch-span-2">
+                <label for="dispatchNotes">Property Size / Notes (Optional)</label>
+                <textarea id="dispatchNotes" placeholder="e.g. 3-bedroom house, compound, 2 carpets, or special instructions..."></textarea>
               </div>
 
               <div class="dispatch-span-2">
@@ -1735,73 +1636,49 @@
 
   <script>
     (function () {
-      var quoteForm = document.getElementById("quoteForm");
-      var serviceSelect = document.getElementById("serviceSelect");
-      var areaSelect = document.getElementById("areaSelect");
-      var otherAreaWrap = document.getElementById("otherAreaWrap");
-      var otherAreaInput = document.getElementById("otherAreaInput");
-      var detailsInput = document.getElementById("detailsInput");
+      var dispatchForm = document.getElementById("dispatchForm");
+      var dispatchArea = document.getElementById("dispatchArea");
+      var dispatchOtherAreaWrap = document.getElementById("dispatchOtherAreaWrap");
+      var dispatchOtherAreaInput = document.getElementById("dispatchOtherAreaInput");
 
       function syncOtherAreaField(shouldFocus) {
-        if (!areaSelect || !otherAreaWrap || !otherAreaInput) return;
-        var isOther = areaSelect.value === "Other";
-        otherAreaWrap.hidden = !isOther;
-        otherAreaInput.required = isOther;
+        if (!dispatchArea || !dispatchOtherAreaWrap || !dispatchOtherAreaInput) return;
+        var isOther = dispatchArea.value === "Other";
+        dispatchOtherAreaWrap.hidden = !isOther;
+        dispatchOtherAreaInput.required = isOther;
         if (isOther && shouldFocus) {
-          otherAreaInput.focus();
+          dispatchOtherAreaInput.focus();
         }
       }
 
-      if (areaSelect) {
-        areaSelect.addEventListener("change", function () {
+      if (dispatchArea) {
+        dispatchArea.addEventListener("change", function () {
           syncOtherAreaField(true);
         });
         syncOtherAreaField(false);
       }
 
-      if (quoteForm) {
-        quoteForm.addEventListener("submit", function (e) {
-          e.preventDefault();
-          var service = serviceSelect.value;
-          var area = areaSelect.value === "Other"
-            ? (otherAreaInput.value.trim() || "Other location")
-            : areaSelect.value;
-          var details = detailsInput.value.trim();
-          var lines = [
-            "Hi Majestic Cleaners Kenya, I'd like a cleaning quote.",
-            "Service: " + service,
-            "Location: " + area
-          ];
-          if (details) {
-            lines.push("Details: " + details);
-          }
-          var url = "https://wa.me/254718172103?text=" + encodeURIComponent(lines.join("\n"));
-          window.open(url, "_blank", "noopener");
-        });
-      }
-
-      // Clicking an area pill selects it in the quote builder and scrolls smoothly
+      // Clicking an area pill selects it in Booking & Dispatch and scrolls smoothly to it
       document.querySelectorAll(".area-pill[data-area]").forEach(function (pill) {
         pill.addEventListener("click", function () {
           var chosen = pill.getAttribute("data-area");
-          if (areaSelect) {
-            areaSelect.value = chosen;
+          if (dispatchArea) {
+            dispatchArea.value = chosen;
             syncOtherAreaField(false);
           }
-          var quoteSection = document.getElementById("quote");
-          if (quoteSection) {
-            quoteSection.scrollIntoView({ behavior: "smooth", block: "center" });
+          var contactSection = document.getElementById("contact");
+          if (contactSection) {
+            contactSection.scrollIntoView({ behavior: "smooth", block: "center" });
           }
-          if (chosen === "Other" && otherAreaInput) {
+          if (chosen === "Other" && dispatchOtherAreaInput) {
             setTimeout(function () {
-              otherAreaInput.focus();
+              dispatchOtherAreaInput.focus();
             }, 350);
           }
         });
       });
 
       // Booking & Dispatch form handler
-      var dispatchForm = document.getElementById("dispatchForm");
       if (dispatchForm) {
         dispatchForm.addEventListener("submit", function (e) {
           e.preventDefault();
@@ -1810,14 +1687,18 @@
           var prop = document.getElementById("dispatchProperty").value;
           var svc = document.getElementById("dispatchService").value;
           var dt = document.getElementById("dispatchDate").value;
+          var area = dispatchArea.value === "Other"
+            ? (dispatchOtherAreaInput.value.trim() || "Other location")
+            : dispatchArea.value;
           var notes = document.getElementById("dispatchNotes").value.trim();
-          var lines = ["Hi Majestic Cleaners Kenya, I'd like to request a booking / site assessment."];
+          var lines = ["Hi Majestic Cleaners Kenya, I'd like to request a booking / quote."];
           if (name) lines.push("Name: " + name);
           if (phone) lines.push("Phone: " + phone);
+          lines.push("Location: " + area);
           lines.push("Property Type: " + prop);
           lines.push("Service: " + svc);
           if (dt) lines.push("Preferred Date: " + dt);
-          if (notes) lines.push("Location & Notes: " + notes);
+          if (notes) lines.push("Notes: " + notes);
           var url = "https://wa.me/254718172103?text=" + encodeURIComponent(lines.join("\n"));
           window.open(url, "_blank", "noopener");
         });
