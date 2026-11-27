@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Majestic Cleaners Kenya | Residential, Office &amp; Deep Cleaning in Ngong &amp; Nairobi</title>
-  <meta name="description" content="Majestic Cleaners Kenya provides trusted residential deep cleaning, office janitorial, carpet extraction, post-construction cleanup, terrazzo pressure washing, and laundry services across Ngong, Kajiado, Karen, Langata, South C, Rongai, and Nairobi. Call or WhatsApp +254 718 172 103.">
-  <meta name="keywords" content="cleaning services Ngong, house cleaning Kajiado, office cleaning Karen, carpet cleaning Ngong, post construction cleaning Nairobi, terrazzo cleaning, laundry services Ngong, Majestic Cleaners Kenya, Kibiko, Matasia, Oloolua, Kiserian, Langata, South C, Ongata Rongai">
+  <title>Majestic Cleaners Kenya | Cleaning Services in Kajiado, Nairobi &amp; Environs</title>
+  <meta name="description" content="Majestic Cleaners Kenya provides trusted residential deep cleaning, office janitorial, carpet extraction, post-construction cleanup, terrazzo pressure washing, and laundry services across Kajiado, Nairobi, and their environs—including Ngong, Karen, Kilimani, Westlands, Kitengela, Langata, Rongai, and South C. Call or WhatsApp +254 718 172 103.">
+  <meta name="keywords" content="cleaning services Nairobi, cleaning services Kajiado, house cleaning Ngong, office cleaning Westlands, Kilimani, Lavington, Karen, carpet cleaning Nairobi, post construction cleaning Kenya, Kitengela, Ongata Rongai, Langata, South C, Syokimau, Runda, Majestic Cleaners Kenya">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#0f294a">
   <link rel="canonical" href="https://majestic-cleaners-kenya.netlify.app/">
@@ -13,7 +13,7 @@
   <!-- Open Graph / WhatsApp Link Preview -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://majestic-cleaners-kenya.netlify.app/">
-  <meta property="og:title" content="Majestic Cleaners Kenya | Trusted Cleaning in Kajiado &amp; Nairobi">
+  <meta property="og:title" content="Majestic Cleaners Kenya | Trusted Cleaning in Kajiado, Nairobi &amp; Environs">
   <meta property="og:description" content="Spotless homes, offices, carpets, post-construction sites, and compounds. Trained uniformed crews available Mon–Sat, 7:00 AM – 7:00 PM. WhatsApp +254 718 172 103 for a fast quote.">
   <meta property="og:image" content="https://majestic-cleaners-kenya.netlify.app/images/compound-terrazzo-clean.webp">
   <meta property="og:locale" content="en_KE">
@@ -40,16 +40,27 @@
       "addressCountry": "KE"
     },
     "areaServed": [
+      { "@type": "Place", "name": "Kajiado" },
+      { "@type": "Place", "name": "Nairobi" },
       { "@type": "Place", "name": "Ngong Town" },
       { "@type": "Place", "name": "Kibiko" },
       { "@type": "Place", "name": "Matasia" },
       { "@type": "Place", "name": "Oloolua" },
-      { "@type": "Place", "name": "Karen" },
       { "@type": "Place", "name": "Kiserian" },
+      { "@type": "Place", "name": "Ongata Rongai" },
+      { "@type": "Place", "name": "Kitengela" },
+      { "@type": "Place", "name": "Syokimau" },
+      { "@type": "Place", "name": "Karen" },
       { "@type": "Place", "name": "Langata" },
       { "@type": "Place", "name": "South C" },
-      { "@type": "Place", "name": "Nairobi" },
-      { "@type": "Place", "name": "Ongata Rongai" }
+      { "@type": "Place", "name": "Kilimani" },
+      { "@type": "Place", "name": "Lavington" },
+      { "@type": "Place", "name": "Westlands" },
+      { "@type": "Place", "name": "Runda" },
+      { "@type": "Place", "name": "Upper Hill" },
+      { "@type": "Place", "name": "Kasarani" },
+      { "@type": "Place", "name": "Embakasi" },
+      { "@type": "Place", "name": "Ruaka" }
     ],
     "openingHoursSpecification": [
       {
@@ -439,6 +450,9 @@
       display: grid;
       grid-template-columns: 1fr;
       gap: 12px;
+    }
+    .field[hidden] {
+      display: none;
     }
     .field label {
       display: block;
@@ -830,6 +844,7 @@
       .quote-form {
         grid-template-columns: repeat(2, 1fr);
       }
+      .other-area-field,
       .quote-submit-wrap {
         grid-column: span 2;
       }
@@ -875,8 +890,16 @@
         grid-template-columns: 1.2fr 1fr 1.2fr auto;
         align-items: end;
       }
+      .quote-details-field {
+        order: 3;
+      }
       .quote-submit-wrap {
         grid-column: auto;
+        order: 4;
+      }
+      .other-area-field {
+        order: 5;
+        grid-column: 1 / 4;
       }
     }
   </style>
@@ -887,7 +910,7 @@
   <!-- Top Info Strip -->
   <div class="topbar">
     <div class="container topbar-inner">
-      <span>Serving Ngong, Kajiado, Karen, Langata, South C, Rongai &amp; Nairobi</span>
+      <span>Kajiado, Nairobi, and their environs</span>
       <span>Mon–Sat: 7:00 AM – 7:00 PM &nbsp;|&nbsp; <a href="tel:+254718172103">+254 718 172 103</a></span>
     </div>
   </div>
@@ -940,7 +963,7 @@
         <div>
           <div class="pill-badge">
             <span class="pill-dot" aria-hidden="true"></span>
-            Kajiado &amp; Greater Nairobi
+            Kajiado, Nairobi &amp; Environs
           </div>
           <h1>Spotless Homes, Offices &amp; Compounds—Cleaned Right the First Time.</h1>
           <p class="hero-lead">
@@ -1007,19 +1030,38 @@
           <div class="field">
             <label for="areaSelect">Location</label>
             <select id="areaSelect" name="area">
-              <option value="Ngong Town">Ngong Town</option>
-              <option value="Kibiko">Kibiko</option>
-              <option value="Matasia">Matasia</option>
-              <option value="Oloolua">Oloolua</option>
-              <option value="Karen">Karen</option>
-              <option value="Kiserian">Kiserian</option>
-              <option value="Ongata Rongai">Ongata Rongai</option>
-              <option value="Langata">Langata</option>
-              <option value="South C">South C</option>
-              <option value="Nairobi">Nairobi</option>
+              <optgroup label="Kajiado &amp; Environs">
+                <option value="Ngong Town">Ngong Town</option>
+                <option value="Kibiko">Kibiko</option>
+                <option value="Matasia">Matasia</option>
+                <option value="Oloolua">Oloolua</option>
+                <option value="Kiserian">Kiserian</option>
+                <option value="Ongata Rongai">Ongata Rongai</option>
+                <option value="Kitengela">Kitengela</option>
+                <option value="Syokimau / Mlolongo">Syokimau / Mlolongo</option>
+                <option value="Kajiado Town">Kajiado Town</option>
+              </optgroup>
+              <optgroup label="Nairobi">
+                <option value="Karen">Karen</option>
+                <option value="Langata">Langata</option>
+                <option value="South C &amp; South B">South C &amp; South B</option>
+                <option value="Kilimani &amp; Kileleshwa">Kilimani &amp; Kileleshwa</option>
+                <option value="Lavington">Lavington</option>
+                <option value="Westlands &amp; Parklands">Westlands &amp; Parklands</option>
+                <option value="Runda, Gigiri &amp; Muthaiga">Runda, Gigiri &amp; Muthaiga</option>
+                <option value="Nairobi CBD &amp; Upper Hill">Nairobi CBD &amp; Upper Hill</option>
+                <option value="Kasarani, Roysambu &amp; Thika Road">Kasarani, Roysambu &amp; Thika Road</option>
+                <option value="Embakasi &amp; Donholm">Embakasi &amp; Donholm</option>
+                <option value="Ruaka &amp; Kikuyu">Ruaka &amp; Kikuyu</option>
+              </optgroup>
+              <option value="Other">Other location (specify)...</option>
             </select>
           </div>
-          <div class="field">
+          <div class="field other-area-field" id="otherAreaWrap" hidden>
+            <label for="otherAreaInput">Enter Your Town or Estate</label>
+            <input id="otherAreaInput" type="text" placeholder="e.g. Ruiru, Juja, Limuru, Utawala, Hurlingham...">
+          </div>
+          <div class="field quote-details-field">
             <label for="detailsInput">Property Size / Notes (Optional)</label>
             <input id="detailsInput" type="text" placeholder="e.g. 3-bedroom house, compound, 2 carpets">
           </div>
@@ -1219,22 +1261,28 @@
           <span class="section-eyebrow">Coverage Map</span>
           <h2 style="margin: 0 0 8px; color: var(--navy-dark);">Areas We Serve</h2>
           <p style="margin: 0; color: var(--muted); font-size: 0.95rem;">
-            Based in Ngong, Kajiado, our mobile cleaning teams dispatch daily across Kajiado North and Nairobi. Tap your area below to pre-fill a quote request:
+            We serve clients across Kajiado, Nairobi, and their environs. Tap an area below—or choose <strong>Other location</strong>—to pre-fill a quote request:
           </p>
           <div class="area-pills" aria-label="Service areas">
             <button type="button" class="area-pill" data-area="Ngong Town">Ngong Town</button>
-            <button type="button" class="area-pill" data-area="Kibiko">Kibiko</button>
-            <button type="button" class="area-pill" data-area="Matasia">Matasia</button>
-            <button type="button" class="area-pill" data-area="Oloolua">Oloolua</button>
             <button type="button" class="area-pill" data-area="Karen">Karen</button>
-            <button type="button" class="area-pill" data-area="Kiserian">Kiserian</button>
             <button type="button" class="area-pill" data-area="Ongata Rongai">Ongata Rongai</button>
+            <button type="button" class="area-pill" data-area="Kiserian">Kiserian</button>
+            <button type="button" class="area-pill" data-area="Kitengela">Kitengela</button>
+            <button type="button" class="area-pill" data-area="Syokimau / Mlolongo">Syokimau / Mlolongo</button>
             <button type="button" class="area-pill" data-area="Langata">Langata</button>
-            <button type="button" class="area-pill" data-area="South C">South C</button>
-            <button type="button" class="area-pill" data-area="Nairobi">Nairobi</button>
+            <button type="button" class="area-pill" data-area="South C &amp; South B">South C &amp; South B</button>
+            <button type="button" class="area-pill" data-area="Kilimani &amp; Kileleshwa">Kilimani &amp; Kileleshwa</button>
+            <button type="button" class="area-pill" data-area="Lavington">Lavington</button>
+            <button type="button" class="area-pill" data-area="Westlands &amp; Parklands">Westlands &amp; Parklands</button>
+            <button type="button" class="area-pill" data-area="Runda, Gigiri &amp; Muthaiga">Runda, Gigiri &amp; Muthaiga</button>
+            <button type="button" class="area-pill" data-area="Kasarani, Roysambu &amp; Thika Road">Thika Road / Kasarani</button>
+            <button type="button" class="area-pill" data-area="Embakasi &amp; Donholm">Embakasi / Donholm</button>
+            <button type="button" class="area-pill" data-area="Ruaka &amp; Kikuyu">Ruaka &amp; Kikuyu</button>
+            <button type="button" class="area-pill" data-area="Other">+ Other Location</button>
           </div>
           <p style="margin: 0; font-size: 0.88rem; color: var(--muted);">
-            Nearby estate not listed? Message our dispatch desk on WhatsApp—we regularly send crews to surrounding neighborhoods across Kajiado and Nairobi.
+            Estate or town not listed? Tap <strong>+ Other Location</strong> above to type your exact area—our mobile crews travel across Kajiado, Nairobi, and surrounding towns.
           </p>
         </div>
 
@@ -1309,8 +1357,8 @@
             <p>Pricing depends on the service type (deep home clean, carpet count, post-construction, or compound size) and your location. Message our team on WhatsApp at +254 718 172 103 with a brief description or a few photos for a fast, transparent quote.</p>
           </details>
           <details>
-            <summary>Which areas do you serve outside Ngong Town?</summary>
-            <p>In addition to Ngong Town, we serve Kibiko, Matasia, Oloolua, Karen, Kiserian, Ongata Rongai, Langata, South C, and greater Nairobi.</p>
+            <summary>Which areas do you serve across Kajiado and Nairobi?</summary>
+            <p>We serve Kajiado, Nairobi, and their environs—including Ngong, Kibiko, Matasia, Oloolua, Kiserian, Ongata Rongai, Kitengela, Syokimau, Karen, Langata, South C &amp; B, Kilimani, Kileleshwa, Lavington, Westlands, Runda, Upper Hill, Thika Road, Embakasi, Ruaka, Kikuyu, and surrounding towns.</p>
           </details>
           <details>
             <summary>What are your working days and hours?</summary>
@@ -1359,13 +1407,34 @@
       var quoteForm = document.getElementById("quoteForm");
       var serviceSelect = document.getElementById("serviceSelect");
       var areaSelect = document.getElementById("areaSelect");
+      var otherAreaWrap = document.getElementById("otherAreaWrap");
+      var otherAreaInput = document.getElementById("otherAreaInput");
       var detailsInput = document.getElementById("detailsInput");
+
+      function syncOtherAreaField(shouldFocus) {
+        if (!areaSelect || !otherAreaWrap || !otherAreaInput) return;
+        var isOther = areaSelect.value === "Other";
+        otherAreaWrap.hidden = !isOther;
+        otherAreaInput.required = isOther;
+        if (isOther && shouldFocus) {
+          otherAreaInput.focus();
+        }
+      }
+
+      if (areaSelect) {
+        areaSelect.addEventListener("change", function () {
+          syncOtherAreaField(true);
+        });
+        syncOtherAreaField(false);
+      }
 
       if (quoteForm) {
         quoteForm.addEventListener("submit", function (e) {
           e.preventDefault();
           var service = serviceSelect.value;
-          var area = areaSelect.value;
+          var area = areaSelect.value === "Other"
+            ? (otherAreaInput.value.trim() || "Other location")
+            : areaSelect.value;
           var details = detailsInput.value.trim();
           var lines = [
             "Hi Majestic Cleaners Kenya, I'd like a cleaning quote.",
@@ -1386,10 +1455,16 @@
           var chosen = pill.getAttribute("data-area");
           if (areaSelect) {
             areaSelect.value = chosen;
+            syncOtherAreaField(false);
           }
           var quoteSection = document.getElementById("quote");
           if (quoteSection) {
             quoteSection.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+          if (chosen === "Other" && otherAreaInput) {
+            setTimeout(function () {
+              otherAreaInput.focus();
+            }, 350);
           }
         });
       });
