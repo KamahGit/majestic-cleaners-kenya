@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Majestic Cleaners Kenya | Cleaning Services in Kajiado, Ngong Rd &amp; Nairobi CBD</title>
+  <title>Majestic Cleaners Kenya | Cleaning Services in Kajiado &amp; Selected Nairobi Areas</title>
   <meta name="description" content="Majestic Cleaners Kenya provides trusted residential deep home cleaning and post-construction or renovation cleanup across Kajiado and selected Nairobi areas. Call or WhatsApp +254 718 172 103.">
   <meta name="keywords" content="house cleaning Kajiado, residential cleaning Ngong, deep home cleaning Ongata Rongai, post-construction cleanup Kajiado, renovation cleanup Ngong, Majestic Cleaners Kenya">
   <meta name="robots" content="index, follow">
@@ -604,21 +604,31 @@
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
     }
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
-    }
-    .gallery-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
+    .gallery-carousel {
+      position: relative;
+      max-width: 980px;
+      margin: 0 auto;
       border-radius: var(--radius);
       overflow: hidden;
       box-shadow: var(--shadow-sm);
+      background: var(--navy-dark);
+    }
+    .gallery-carousel-slides {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      min-height: 260px;
+    }
+    @media (max-width: 767px) {
+      .gallery-carousel-slides {
+        aspect-ratio: 4 / 3;
+        min-height: 0;
+      }
     }
     .gallery-img-btn {
-      display: block;
+      position: absolute;
+      inset: 0;
       width: 100%;
+      height: 100%;
       padding: 0;
       border: 0;
       background: #e2e8f0;
@@ -626,36 +636,79 @@
       overflow: hidden;
     }
     .gallery-img-btn img {
+      display: block;
       width: 100%;
-      aspect-ratio: 16 / 10;
+      height: 100%;
       object-fit: cover;
       transition: transform 0.25s ease;
     }
     .gallery-img-btn:hover img {
       transform: scale(1.03);
     }
-    .gallery-body {
-      padding: 16px 18px;
+    .gallery-slide {
+      position: absolute;
+      inset: 0;
+      display: none;
     }
-    .gallery-tag {
-      display: inline-block;
+    .gallery-slide.is-active {
+      display: block;
+    }
+    .gallery-slide::after {
+      position: absolute;
+      inset: 48% 0 0;
+      z-index: 1;
+      background: linear-gradient(0deg, rgba(15, 23, 42, 0.62), transparent);
+      content: "";
+      pointer-events: none;
+    }
+    .gallery-arrow {
+      position: absolute;
+      top: 50%;
+      z-index: 3;
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 50%;
+      background: rgba(25, 43, 33, 0.68);
+      color: #ffffff;
+      cursor: pointer;
+      transform: translateY(-50%);
+    }
+    .gallery-arrow:hover {
+      background: rgba(25, 43, 33, 0.92);
+    }
+    .gallery-prev {
+      left: 18px;
+    }
+    .gallery-next {
+      right: 18px;
+    }
+    .gallery-pills {
+      position: absolute;
+      left: 20px;
+      bottom: 20px;
+      z-index: 3;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      max-width: calc(100% - 100px);
+    }
+    .gallery-pills button {
+      padding: 7px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #ffffff;
       font-size: 0.75rem;
       font-weight: 700;
-      color: var(--navy);
-      background: var(--navy-soft);
-      padding: 3px 9px;
-      border-radius: 999px;
-      margin-bottom: 8px;
+      cursor: pointer;
     }
-    .gallery-body h3 {
-      margin: 0 0 6px;
-      font-size: 1.06rem;
+    .gallery-pills button[aria-current="true"] {
+      background: #ffffff;
       color: var(--navy-dark);
-    }
-    .gallery-body p {
-      margin: 0;
-      font-size: 0.91rem;
-      color: var(--muted);
     }
 
     /* Why Us */
@@ -1102,7 +1155,6 @@
     /* Responsive Breakpoints */
     @media (min-width: 640px) {
       .services-grid,
-      .gallery-grid,
       .why-grid,
       .dispatch-form {
         grid-template-columns: repeat(2, 1fr);
@@ -1149,7 +1201,7 @@
 
     @media (min-width: 1024px) {
       .services-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(3, 1fr);
       }
       .why-grid {
         grid-template-columns: repeat(4, 1fr);
@@ -1161,12 +1213,11 @@
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <!-- Top Info Strip -->
-  <div class="topbar">
+  <!-- <div class="topbar">
     <div class="container topbar-inner">
-      <span>Kajiado &amp; Environs</span>
       <span>Mon–Sat: 8:00 AM – 5:00 PM &nbsp;|&nbsp; <a href="tel:+254718172103">+254 718 172 103</a></span>
     </div>
-  </div>
+  </div> -->
 
   <!-- Header -->
   <header class="site-header">
@@ -1218,7 +1269,7 @@
             <span class="pill-dot" aria-hidden="true"></span>
             Kajiado &amp; Environs
           </div>
-          <h1>Fresh, Comfortable Homes—Cared for by a Local Cleaning Team.</h1>
+          <h1>Fresh, Comfortable Homes.</h1>
           <p class="hero-lead">
             Majestic Cleaners Kenya helps families and property owners with careful cleaning of homes and finished sites.
           </p>
@@ -1315,8 +1366,8 @@
       <div class="container">
         <div class="section-head">
           <span class="section-eyebrow">What We Do</span>
-          <h2>Two Ways We Help Your Space Feel Like New</h2>
-          <p>From a careful whole-home reset to the final cleanup after building work, we give each job the attention it deserves.</p>
+          <h2>Cleaning Services for Every Home Need</h2>
+          <p>From move-in preparation and detailed room cleaning to post-construction cleanup and regular housekeeping, we give each job the attention it deserves.</p>
         </div>
 
         <div class="services-grid">
@@ -1337,6 +1388,42 @@
             <p>Thorough clearing of cement dust, plaster residue, paint droplets, builder debris, and glass stickers so newly built or renovated spaces shine.</p>
             <a class="service-link" href="https://wa.me/254718172103?text=Hi%20Majestic%20Cleaners%20Kenya%2C%20I%27d%20like%20a%20quote%20for%20Post-Construction%20Cleanup." target="_blank" rel="noopener">Book Post-Construction →</a>
           </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></svg>
+            </div>
+            <h3>Move-In &amp; Move-Out House Prep</h3>
+            <p>Deep scrubbing of empty rooms, inside wardrobes, drawers, shelves, light switches, and door frames before handing over keys or moving furniture in.</p>
+            <a class="service-link" href="https://wa.me/254718172103?text=Hi%20Majestic%20Cleaners%20Kenya%2C%20I%27d%20like%20a%20quote%20for%20Move-In%20%2F%20Move-Out%20House%20Prep." target="_blank" rel="noopener">Book Move-In/Out Clean →</a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 10h16M9 10v10M15 10v10"/><path d="M8 7h.01M12 7h.01M16 7h.01"/></svg>
+            </div>
+            <h3>Kitchen Deep Degreasing</h3>
+            <p>Detailed scrubbing of tiled backsplashes, greasy hoods and extractors, sinks, countertops, and wiping inside and outside of kitchen cabinets.</p>
+            <a class="service-link" href="https://wa.me/254718172103?text=Hi%20Majestic%20Cleaners%20Kenya%2C%20I%27d%20like%20a%20quote%20for%20Kitchen%20Deep%20Degreasing." target="_blank" rel="noopener">Book Kitchen Cleaning →</a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16v2a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M6 18v2M18 18v2M8 12V8a4 4 0 0 1 8 0v4M16 8h3"/></svg>
+            </div>
+            <h3>Bathroom &amp; Washroom Descaling</h3>
+            <p>Hand-scrubbing stained floor and wall grout lines, removing hard-water soap scum from shower glass, sanitizing toilets, and polishing taps and mirrors.</p>
+            <a class="service-link" href="https://wa.me/254718172103?text=Hi%20Majestic%20Cleaners%20Kenya%2C%20I%27d%20like%20a%20quote%20for%20Bathroom%20%26%20Washroom%20Descaling." target="_blank" rel="noopener">Book Bathroom Cleaning →</a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2M14 14h2M8 17h2"/></svg>
+            </div>
+            <h3>Scheduled General Housekeeping</h3>
+            <p>Reliable weekly, bi-weekly, or monthly whole-home upkeep, sweeping, mopping, and surface dusting for busy families in Ngong and Kajiado.</p>
+            <a class="service-link" href="https://wa.me/254718172103?text=Hi%20Majestic%20Cleaners%20Kenya%2C%20I%27d%20like%20a%20quote%20for%20Scheduled%20General%20Housekeeping." target="_blank" rel="noopener">Book Routine Upkeep →</a>
+          </article>
         </div>
       </div>
     </section>
@@ -1347,45 +1434,84 @@
         <div class="section-head">
           <span class="section-eyebrow">Our Crew in Action</span>
           <h2>See the Care We Bring to Every Home</h2>
-          <p>Tap a photo to view it more closely.</p>
         </div>
 
-        <div class="gallery-grid">
-          <article class="gallery-card">
-            <button type="button" class="gallery-img-btn" data-lightbox="cleaning 1.webp" data-caption="A careful residential deep clean leaves living spaces fresh and welcoming.">
-              <img
-                src="images/cleaning 1.webp"
-                alt="A freshly cleaned residential living space"
-                width="1408"
-                height="768"
-                loading="lazy"
-                decoding="async"
-              >
-            </button>
-            <div class="gallery-body">
-              <span class="gallery-tag">Residential Cleaning</span>
-              <h3>Whole-Home Deep Cleaning</h3>
-              <p>Detailed attention to kitchens, bathrooms, floors, windows, and the everyday places that make a house feel cared for.</p>
-            </div>
-          </article>
-
-          <article class="gallery-card">
-            <button type="button" class="gallery-img-btn" data-lightbox="images/post-construction-clean.webp" data-caption="Post-construction cleanup crew in safety vests clearing plaster residue, debris, and fine dust with industrial wet/dry vacuums.">
-              <img
-                src="images/post-construction-clean.webp"
-                alt="Majestic Cleaners Kenya crew conducting post-construction cleanup with safety vests and industrial vacuum"
-                width="1408"
-                height="768"
-                loading="lazy"
-                decoding="async"
-              >
-            </button>
-            <div class="gallery-body">
-              <span class="gallery-tag">Post-Construction</span>
-              <h3>Renovation &amp; New-Build Handover Cleaning</h3>
-              <p>We clear construction dust and debris, remove residue, and prepare newly built or renovated spaces for their next chapter.</p>
-            </div>
-          </article>
+        <div class="gallery-carousel" id="workCarousel" role="region" aria-label="Cleaning work gallery">
+          <div class="gallery-carousel-slides" aria-live="polite">
+            <article class="gallery-slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 4" aria-hidden="false">
+              <button type="button" class="gallery-img-btn" data-lightbox="images/residential-deep-card.webp" data-caption="A careful residential deep clean leaves living spaces fresh and welcoming." aria-label="View residential cleaning photo">
+                <img
+                  src="images/residential-deep-card.webp"
+                  alt="A freshly cleaned residential living space"
+                  width="1408"
+                  height="768"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </button>
+            </article>
+            <article class="gallery-slide" role="group" aria-roledescription="slide" aria-label="2 of 5" aria-hidden="true">
+              <button type="button" class="gallery-img-btn" data-lightbox="images/move-in-out-card-image.webp" data-caption="Majestic Cleaners Kenya team preparing a home for move-in or move-out." aria-label="View move-in and move-out cleaning photo">
+                <img
+                  src="images/move-in-out-card-image.webp"
+                  alt="Majestic Cleaners Kenya team deep-cleaning an empty home before move-in or move-out"
+                  width="1360"
+                  height="768"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </button>
+            </article>
+            <article class="gallery-slide" role="group" aria-roledescription="slide" aria-label="3 of 5" aria-hidden="true">
+              <button type="button" class="gallery-img-btn" data-lightbox="images/post-construction-clean.webp" data-caption="Post-construction cleanup crew clearing plaster residue, debris, and fine dust." aria-label="View post-construction cleaning photo">
+                <img
+                  src="images/post-construction-clean.webp"
+                  alt="Majestic Cleaners Kenya crew conducting post-construction cleanup with safety vests and industrial vacuum"
+                  width="1408"
+                  height="768"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </button>
+            </article>
+            <article class="gallery-slide" role="group" aria-roledescription="slide" aria-label="4 of 5" aria-hidden="true">
+              <button type="button" class="gallery-img-btn" data-lightbox="images/bathroom-card-image.webp" data-caption="Majestic Cleaners Kenya team member cleaning a bathroom." aria-label="View bathroom cleaning photo">
+                <img
+                  src="images/bathroom-card-image.webp"
+                  alt="Majestic Cleaners Kenya team member cleaning a bathroom"
+                  width="1200"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </button>
+            </article>
+            <article class="gallery-slide" role="group" aria-roledescription="slide" aria-label="5 of 5" aria-hidden="true">
+              <button type="button" class="gallery-img-btn" data-lightbox="images/kitchen-card-image.webp" data-caption="Majestic Cleaners Kenya team member cleaning a kitchen sink." aria-label="View kitchen cleaning photo">
+                <img
+                  src="images/kitchen-card-image.webp"
+                  alt="Majestic Cleaners Kenya team member cleaning a kitchen sink"
+                  width="1200"
+                  height="800"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </button>
+            </article>
+          </div>
+          <button type="button" class="gallery-arrow gallery-prev" data-gallery-prev aria-label="Show previous gallery image">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <button type="button" class="gallery-arrow gallery-next" data-gallery-next aria-label="Show next gallery image">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <div class="gallery-pills" role="group" aria-label="Choose a gallery image">
+            <button type="button" data-gallery-slide="0" aria-label="Show residential cleaning image" aria-current="true">Residential</button>
+            <button type="button" data-gallery-slide="1" aria-label="Show move-in and move-out cleaning image" aria-current="false">Move-In/Out</button>
+            <button type="button" data-gallery-slide="2" aria-label="Show post-construction image" aria-current="false">Post-Construction</button>
+            <button type="button" data-gallery-slide="3" aria-label="Show bathroom cleaning image" aria-current="false">Bathroom</button>
+            <button type="button" data-gallery-slide="4" aria-label="Show kitchen cleaning image" aria-current="false">Kitchen</button>
+          </div>
         </div>
       </div>
     </section>
@@ -1509,7 +1635,7 @@
             <div class="care-card-bottom">
               <div class="care-caption">
                 <strong>Customer Care &amp; Dispatch Desk</strong>
-                <p>Prompt WhatsApp quotes, site inspections, and crew scheduling across Kajiado &amp; selected Nairobi corridors.</p>
+                <!-- <p>Prompt WhatsApp quotes, site inspections, and crew scheduling</p> -->
               </div>
             </div>
           </div>
@@ -1534,16 +1660,24 @@
               <div class="dispatch-field">
                 <label for="dispatchProperty">Property Type</label>
                 <select id="dispatchProperty">
-                  <option value="Residential Home / Apartment">Residential Home / Apartment</option>
-                  <option value="Post-Construction Site">Post-Construction Site</option>
+                  <option value="Studio/Bedsitter">Studio/Bedsitter</option>
+                  <option value="1-Bedroom">1-Bedroom</option>
+                  <option value="2-Bedroom">2-Bedroom</option>
+                  <option value="3-Bedroom">3-Bedroom</option>
+                  <option value="4-Bedroom">4-Bedroom</option>
+                  <option value="Own compound">Own compound</option>
                 </select>
               </div>
 
               <div class="dispatch-field">
                 <label for="dispatchService">Service Required</label>
                 <select id="dispatchService">
-                  <option value="Residential Deep Home Cleaning">Residential Deep Home Cleaning</option>
-                  <option value="Post-Construction Cleanup">Post-Construction Cleanup</option>
+                  <option value="Residential Deep Cleaning">Residential Deep Cleaning</option>
+                  <option value="Finished Site Cleaning">Finished Site Cleaning</option>
+                  <option value="Move-in/out Cleaning">Move-in/out Cleaning</option>
+                  <option value="Kitchen Deep Cleaning">Kitchen Deep Cleaning</option>
+                  <option value="Bathroom Deep Cleaning">Bathroom Deep Cleaning</option>
+                  <option value="Regular Housekeeping">Regular Housekeeping</option>
                 </select>
               </div>
 
@@ -1676,8 +1810,7 @@
         var currentHeroSlide = 0;
         var heroRotationTimer;
         var heroCarouselFocused = false;
-        var prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        var heroRotationEnabled = !prefersReducedMotion;
+        var heroRotationEnabled = true;
 
         function showHeroSlide(index) {
           currentHeroSlide = (index + heroSlides.length) % heroSlides.length;
@@ -1742,6 +1875,37 @@
         document.addEventListener("visibilitychange", scheduleHeroRotation);
         updateHeroRotationToggle();
         scheduleHeroRotation();
+      }
+
+      var workCarousel = document.getElementById("workCarousel");
+      if (workCarousel) {
+        var workSlides = Array.prototype.slice.call(workCarousel.querySelectorAll(".gallery-slide"));
+        var workSlideButtons = Array.prototype.slice.call(workCarousel.querySelectorAll("[data-gallery-slide]"));
+        var currentWorkSlide = 0;
+
+        function showWorkSlide(index) {
+          currentWorkSlide = (index + workSlides.length) % workSlides.length;
+          workSlides.forEach(function (slide, slideIndex) {
+            var isActive = slideIndex === currentWorkSlide;
+            slide.classList.toggle("is-active", isActive);
+            slide.setAttribute("aria-hidden", String(!isActive));
+          });
+          workSlideButtons.forEach(function (button, buttonIndex) {
+            button.setAttribute("aria-current", String(buttonIndex === currentWorkSlide));
+          });
+        }
+
+        workCarousel.querySelector("[data-gallery-prev]").addEventListener("click", function () {
+          showWorkSlide(currentWorkSlide - 1);
+        });
+        workCarousel.querySelector("[data-gallery-next]").addEventListener("click", function () {
+          showWorkSlide(currentWorkSlide + 1);
+        });
+        workSlideButtons.forEach(function (button) {
+          button.addEventListener("click", function () {
+            showWorkSlide(Number(button.getAttribute("data-gallery-slide")));
+          });
+        });
       }
 
       var dispatchForm = document.getElementById("dispatchForm");
