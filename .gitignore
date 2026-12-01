@@ -8,7 +8,8 @@
 /janet dp.webp
 /og-banner.webp
 !images/og-banner.jpg
-
+!images/*.jpg
+!images/*.psd
 # OS / editor noise
 .DS_Store
 Thumbs.db
